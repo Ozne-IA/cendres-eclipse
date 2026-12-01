@@ -1,7 +1,7 @@
 {
   "name": "cendres-eclipse",
   "private": true,
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Cendres de l'Éclipse - Action-Roguelike 2D Dark Fantasy",
   "type": "module",
   "scripts": {

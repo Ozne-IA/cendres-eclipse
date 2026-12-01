@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { DEFAULT_KEY_BINDINGS, DIFFICULTIES_DEF } from '../game/data';
 import { formatKeyLabel } from '../game/input';
 import type { SaveData } from '../game/types';
 import { EclipseTitleEmblem, SoundIcon } from './GameIcons';
-import { IntroPrologueModal } from './IntroPrologueModal';
 import type { BeforeInstallPromptEvent } from './LauncherModal';
 
 interface TitleScreenProps {
@@ -29,7 +28,6 @@ export function TitleScreen({
   onOpenLauncher,
   onToggleMute,
 }: TitleScreenProps) {
-  const [prologueOpen, setPrologueOpen] = useState(false);
   const diff = DIFFICULTIES_DEF[save.settings?.difficulty || 'awakened'];
   const kb = save.settings?.keyBindings ?? DEFAULT_KEY_BINDINGS;
   const controls = [
@@ -73,17 +71,6 @@ export function TitleScreen({
             Installer App
           </button>
         )}
-
-        <button
-          type="button"
-          onClick={(e) => {
-            e.currentTarget.blur();
-            setPrologueOpen(true);
-          }}
-          className="px-3.5 py-2 text-xs font-display uppercase tracking-wider text-[#ffd470] bg-[#110e15]/90 border border-[#5c4833] hover:border-[#d4a853] transition-colors cursor-pointer whitespace-nowrap"
-        >
-          Prologue
-        </button>
 
         <button
           type="button"
@@ -190,7 +177,6 @@ export function TitleScreen({
       <p className="m-0 self-start rounded-sm bg-[#0c0910]/95 px-3 py-2 text-xs text-[#ded6ca]">
         Manette · Stick gauche ou croix directionnelle · A / × pour valider
       </p>
-      {prologueOpen && <IntroPrologueModal onClose={() => setPrologueOpen(false)} />}
     </div>
   );
 }
